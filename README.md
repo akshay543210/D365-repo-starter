@@ -21,3 +21,6 @@ Personal learning first; optional multi-user educational SaaS later. Cinematic 3
 Read the linked files before each coding task, use stable checklist IDs, record acceptance evidence and update status after every change. This repository is currently a planning repository; do not claim the app or backend is deployed. Move these documents to the Lovable-generated application repository when GitHub sync is established. Keep a single canonical backlog there.
 
 Public repository: no private course sources, user records or secrets. Proposed architecture and design choices are provisional until approved.
+
+## Owner requirements (mandatory)
+- [ORIGINAL_REQUIREMENTS.md](docs/ORIGINAL_REQUIREMENTS.md): 60 source-derived requirements from all three notebook pages mapped to the original 164 checkpoints. Consult before planning or coding.
