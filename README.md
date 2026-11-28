@@ -26,3 +26,5 @@ Public repository: no private course sources, user records or secrets. Proposed 
 - [ORIGINAL_REQUIREMENTS.md](docs/ORIGINAL_REQUIREMENTS.md): 60 source-derived requirements from all three notebook pages mapped to the original 164 checkpoints. Consult before planning or coding.
 
 - [PRODUCT_INSPIRATION.md](docs/PRODUCT_INSPIRATION.md): module-by-module reference patterns and unified learning experience.
+
+- [VISUAL_REFERENCE_PACK.md](docs/VISUAL_REFERENCE_PACK.md): 13 screenshot-derived references S01–S13, screen behavior, examples and acceptance gates.
