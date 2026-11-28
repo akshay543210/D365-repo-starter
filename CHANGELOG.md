@@ -11,3 +11,5 @@
 - Re-read three notebook pages and added 60 source requirements with stable IDs and traceability.
 - Added mandatory repository-first AI instructions, clear scope ambiguities and separation of proposed improvements.
 - No application feature marked implemented; no raw photos or private material published.
+
+- Added module-level product inspiration register and linked it to permanent AI instructions; no application implementation claimed.
