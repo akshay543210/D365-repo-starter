@@ -24,3 +24,5 @@ Public repository: no private course sources, user records or secrets. Proposed 
 
 ## Owner requirements (mandatory)
 - [ORIGINAL_REQUIREMENTS.md](docs/ORIGINAL_REQUIREMENTS.md): 60 source-derived requirements from all three notebook pages mapped to the original 164 checkpoints. Consult before planning or coding.
+
+- [PRODUCT_INSPIRATION.md](docs/PRODUCT_INSPIRATION.md): module-by-module reference patterns and unified learning experience.
