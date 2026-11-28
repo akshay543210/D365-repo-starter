@@ -13,3 +13,7 @@
 - No application feature marked implemented; no raw photos or private material published.
 
 - Added module-level product inspiration register and linked it to permanent AI instructions; no application implementation claimed.
+
+## 2026-11-28 — screenshot reference pack
+- Preserved knowledge from all 13 screenshots in docs/VISUAL_REFERENCE_PACK.md, including globe hero, ten modules, connected learning, RetrieveRecord, IDE, getIsDirty, Drive sync and dashboard.
+- Linked references into agent instructions, README and status; no production feature marked complete.
