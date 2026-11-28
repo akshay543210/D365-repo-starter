@@ -6,3 +6,6 @@ All three notebook pages reviewed; 60 normalized source requirements recorded in
 
 ## Product inspiration
 Added docs/PRODUCT_INSPIRATION.md with 12 module-level reference patterns, implementation ideas, acceptance gates and priorities. Conceptual planning only; no live competitive audit or UI implementation verified.
+
+## Screenshot reference reconciliation — 2026-11-28
+Reviewed all 13 supplied screenshots (23408–23420) and committed docs/VISUAL_REFERENCE_PACK.md with S01–S13, exact visible feature intent, examples and acceptance gates linked to the existing backlog. Raw screenshots not committed; repository public. No implementation status changed. Next: authorized course source links, design foundation and first end-to-end lesson. Keep original 164 checklist items as canonical backlog.
