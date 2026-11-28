@@ -5,3 +5,9 @@
 - Chose Lovable for visual design and Codex for engineering, GitHub for project memory, Supabase for backend, Google Drive for original recordings.
 - Repository access confirmed. Public repository: exclude secrets and private course content.
 - No production implementation or deployment claimed.
+
+## 2026-11-28 — requirements reconciliation
+- Restored original 164-point checklist from prior planning file.
+- Re-read three notebook pages and added 60 source requirements with stable IDs and traceability.
+- Added mandatory repository-first AI instructions, clear scope ambiguities and separation of proposed improvements.
+- No application feature marked implemented; no raw photos or private material published.
