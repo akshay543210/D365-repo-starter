@@ -3,3 +3,6 @@ Planning stage. GitHub repository access verified with admin/read/write; public 
 
 ## Notebook requirements reconciliation — 2026-11-28
 All three notebook pages reviewed; 60 normalized source requirements recorded in docs/ORIGINAL_REQUIREMENTS.md and mapped to engineering checkpoints. Original 164-point MASTER_CHECKLIST.md restored to GitHub. Requirements documentation completed; implementation remains unverified. Next: private repo setting, authorized course source links, content schema and UI design foundation; then one complete lesson. Original prototype has not been uploaded. Public repository: no raw notebook images, private course content or secrets. Ambiguous top-of-page giveaway note kept out of D365 scope; JS parameter wording interpreted provisionally.
+
+## Product inspiration
+Added docs/PRODUCT_INSPIRATION.md with 12 module-level reference patterns, implementation ideas, acceptance gates and priorities. Conceptual planning only; no live competitive audit or UI implementation verified.
