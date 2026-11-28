@@ -6,3 +6,6 @@ Read docs/ORIGINAL_REQUIREMENTS.md (R01–R60), MASTER_CHECKLIST.md (164 origina
 
 
 Before designing any module, consult docs/PRODUCT_INSPIRATION.md. Adapt useful product patterns into one original design system and shared topic/progress model. Validate reference details before implementation; never clone proprietary assets or imply affiliation. Preserve the existing scope and acceptance checkpoints.
+
+
+Read docs/VISUAL_REFERENCE_PACK.md before designing or implementing any referenced screen. Trace PRs and acceptance evidence to S01–S13 and existing checklist IDs. Use the screenshot-derived specifications as design references, not proof of working features. Keep one shared topic/progress model; prioritize the connected RetrieveRecord lesson. Do not hard-code example metrics or copy third-party assets. At each development session update PROJECT_STATUS.md and CHANGELOG.md with verified progress, tests, blockers and next action.
