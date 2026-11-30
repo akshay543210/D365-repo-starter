@@ -17,3 +17,10 @@
 ## 2026-11-28 — screenshot reference pack
 - Preserved knowledge from all 13 screenshots in docs/VISUAL_REFERENCE_PACK.md, including globe hero, ten modules, connected learning, RetrieveRecord, IDE, getIsDirty, Drive sync and dashboard.
 - Linked references into agent instructions, README and status; no production feature marked complete.
+
+## 2026-11-30 — Phase 1 frontend foundation
+- Added the React, TypeScript, Vite, and Tailwind frontend with shared design tokens, dark/light themes, and all ten workspace routes (P01, P03-01, S04–S06).
+- Added a lazy WebGL globe with animated technology controls, camera focus, a pause control, and an interactive static fallback (P02-01–07, R52–R60, S02).
+- Added responsive navigation, keyboard module search, mock progress cards, and a shared RetrieveRecord demo topic (P01-05, P05, P10, S07, S12).
+- Verified lint, typecheck, production build, two unit tests, and four Chromium tests. Saved desktop and mobile screenshots in `docs/phase-1-screenshots`.
+- Next: use authorized sources to implement the first connected RetrieveRecord lesson. Backend services and advanced modules remain pending.

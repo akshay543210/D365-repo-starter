@@ -1,4 +1,14 @@
-# Project status — 2026-11-28
+# Project status — 2026-11-30
+
+## Phase 1 · Frontend foundation
+
+React, TypeScript, Vite, and Tailwind power the landing page and all ten module routes. The landing page has a lazy-loaded Three.js/R3F globe with orbiting technology controls, camera focus, data signals, and a static interactive alternative. The workspace includes a responsive sidebar, module search, persistent theme preference, and labeled mock progress. The sample RetrieveRecord route preserves a shared topic ID across its linked workspace foundations.
+
+Validated locally on Node 24 and Chromium with ESLint, TypeScript, the production build, two Vitest tests and four Playwright tests. Browser checks cover the globe controls, unavailable WebGL, desktop resume and module search, all routes, and mobile drawer and theme persistence. Screenshots show the [desktop homepage](phase-1-screenshots/home.webp), [dashboard](phase-1-screenshots/dashboard.webp), and [mobile homepage](phase-1-screenshots/mobile.webp). Vite reports a size warning for the separately loaded WebGL bundle.
+
+Next delivery is one connected RetrieveRecord lesson using authorized course material and a synthetic CRM example. Course permissions and source links are pending. Authentication, live progress, persistence, CRM simulation, code execution, AI, and production deployment remain open. Physical-device performance and comprehensive accessibility testing remain open.
+
+## Historical planning status — 2026-11-28
 Planning stage. GitHub repository access verified with admin/read/write; public visibility. Prior local HTML prototype created with sample content and browser storage; syntax validation reported, full browser testing not verified. No deployed app, Lovable project, Supabase project, real course import or AI integration verified. Planning docs are being committed. Next: make repo private, supply authorized course Docs/Sheets, review design scope, initialize Lovable UI, connect generated app repo, copy canonical docs, configure Codex, integrate independent Supabase, verify one lesson end-to-end. Decisions provisional: personal-first, PWA, hybrid Lovable/Codex, free-tier infrastructure, dark design. Blockers: actual course structure and permission, backend credentials/config, final design approval. Maintain checklist and changelog each session.
 
 ## Notebook requirements reconciliation — 2026-11-28

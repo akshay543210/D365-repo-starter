@@ -18,9 +18,28 @@ Independent learning platform for Microsoft Dynamics 365 and Power Platform deve
 Personal learning first; optional multi-user educational SaaS later. Cinematic 3D homepage, clean dashboard, connected course materials, visual CRM simulations, JavaScript IDE, interview arena, source-grounded AI tutor, knowledge vault and career hub. One excellent RetrieveRecord lesson before scaling.
 
 ## Project memory
-Read the linked files before each coding task, use stable checklist IDs, record acceptance evidence and update status after every change. This repository is currently a planning repository; do not claim the app or backend is deployed. Move these documents to the Lovable-generated application repository when GitHub sync is established. Keep a single canonical backlog there.
+Read the linked files before each coding task, use stable checklist IDs, record acceptance evidence and update status after every change. This repository contains the Phase 1 frontend and the canonical backlog. See the project status for verification and open work.
 
-Public repository: no private course sources, user records or secrets. Proposed architecture and design choices are provisional until approved.
+Keep private course sources, user records, and secrets out of Git.
+
+## Develop locally
+
+Use Node 24 (see `.nvmrc`) and the committed npm lockfile.
+
+```sh
+npm ci
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+If Chromium is supplied by your development environment, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path for the browser tests. The production build is static. A production host must serve `index.html` for direct requests to client routes.
+
+All dashboard progress is labeled mock data. The demo lesson shows where authorized material and practice tools will connect. The homepage land geometry uses Natural Earth data distributed through [World Atlas](https://github.com/topojson/world-atlas).
 
 ## Owner requirements (mandatory)
 - [ORIGINAL_REQUIREMENTS.md](docs/ORIGINAL_REQUIREMENTS.md): 60 source-derived requirements from all three notebook pages mapped to the original 164 checkpoints. Consult before planning or coding.

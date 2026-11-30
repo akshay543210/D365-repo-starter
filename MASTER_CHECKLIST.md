@@ -1,8 +1,15 @@
 # Dynamics 365 Verse — Master product checklist
-Version 1.0 | 2026-11-28 | Status: planning; no production implementation verified
+Version 1.0 | Phase 1 evidence recorded 2026-11-30 | Production release pending
 
 ## How to use
 Keep this file in the Git repository. Check an item only after implementation and acceptance evidence exist. Track every item in a GitHub issue with owner, priority, dependency, branch/PR, tests and status (Backlog / In progress / Blocked / Review / Done). P0 = launch-critical; P1 = enhancement; P2 = later. Scope below combines the handwritten requirements with proposed improvements; approvals are pending.
+
+## Phase 1 acceptance evidence — 2026-11-30
+
+- R48–R51 and S01/S04/S12: shared color and UI tokens, two themes, responsive workspace navigation, module search with keyboard shortcut, and fixture-based dashboard. P01-04, P01-07 and P10-02–06 have partial coverage. Real progress and broader assistive technology checks remain open.
+- R52–R60 and S02/S03: original 3D globe with technology orbits, data signals, camera focus, and linked DOM controls. Playwright covers desktop selection and pause, mobile navigation, and unavailable WebGL. P02-08 remains open for frame-rate, battery, and physical-device measurements.
+- S04–S11 and S13: all ten route foundations are reachable. The RetrieveRecord demo has six places for linked resources and preserves topic ID across active practice links. P05-01–09 and P07–P12 feature gates remain open for integrated course material and working learning tools.
+- P03-01: locked React, TypeScript and Vite scaffold with format, lint, typecheck, Vitest, and Playwright commands. P13-02 has partial coverage through a separately loaded 3D scene.
 
 ## 00 — Discovery and project governance (P0)
 - [ ] P00-01 Confirm personal learning first, optional multi-user product later.
@@ -20,29 +27,29 @@ Gate: scope, sources inventory, architecture and MVP criteria approved.
 ## 01 — Design and navigation (P0)
 - [ ] P01-01 Create responsive sitemap and user-flow diagrams.
 - [ ] P01-02 Design desktop/mobile wireframes for landing, dashboard, course, IDE, interview, AI, vault, career, admin.
-- [ ] P01-03 Establish accessible color tokens (midnight/blue/violet/teal), typography, spacing, elevation and component states.
+- [x] P01-03 Establish accessible color tokens (midnight/blue/violet/teal), typography, spacing, elevation and component states.
 - [ ] P01-04 Build reusable component library (cards, tabs, sidebar, dialogs, tables, forms, alerts, breadcrumbs).
-- [ ] P01-05 Implement responsive sidebar, mobile navigation, search and command palette.
+- [x] P01-05 Implement responsive sidebar, mobile navigation, search and command palette.
 - [ ] P01-06 Define loading, empty, error, offline and permission-denied states.
 - [ ] P01-07 Add keyboard support, focus indicators, sufficient contrast and screen-reader labels.
-- [ ] P01-08 Add dark/light theme and reduced-motion preference.
+- [x] P01-08 Add dark/light theme and reduced-motion preference.
 - [ ] P01-09 Validate navigation with real tasks; resume last lesson in one action.
 - [ ] P01-10 Avoid excessive animation on reading and coding pages.
 Gate: navigate core flows on phone and desktop, with keyboard and reduced motion.
 
 ## 02 — Cinematic 3D homepage (P1; simple landing P0)
-- [ ] P02-01 Create hero storyboard and static fallback.
-- [ ] P02-02 Implement real WebGL globe with Three.js/React Three Fiber.
-- [ ] P02-03 Add orbiting CRM, Dataverse, JavaScript, API and other learning module objects.
-- [ ] P02-04 Add interactive module selection and camera focus transitions, with explanatory text.
-- [ ] P02-05 Animate data objects moving into/out of the universe; keep visual hierarchy clear.
-- [ ] P02-06 Use company references only when accurate and permitted; do not imply endorsements.
-- [ ] P02-07 Lazy-load 3D; provide no-WebGL, reduced-motion and low-power alternatives.
+- [x] P02-01 Create hero storyboard and static fallback.
+- [x] P02-02 Implement real WebGL globe with Three.js/React Three Fiber.
+- [x] P02-03 Add orbiting CRM, Dataverse, JavaScript, API and other learning module objects.
+- [x] P02-04 Add interactive module selection and camera focus transitions, with explanatory text.
+- [x] P02-05 Animate data objects moving into/out of the universe; keep visual hierarchy clear.
+- [x] P02-06 Use company references only when accurate and permitted; do not imply endorsements.
+- [x] P02-07 Lazy-load 3D; provide no-WebGL, reduced-motion and low-power alternatives.
 - [ ] P02-08 Test frame rate, mobile battery impact, responsive layout and interaction.
 Gate: all navigation works without WebGL; scene doesn't block landing content.
 
 ## 03 — Infrastructure, auth and database (P0)
-- [ ] P03-01 Scaffold TypeScript app with consistent formatter, lint, tests and locked dependencies.
+- [x] P03-01 Scaffold TypeScript app with consistent formatter, lint, tests and locked dependencies.
 - [ ] P03-02 Use Lovable-supported scaffold if hybrid; retain framework rather than rewrite without a decision.
 - [ ] P03-03 Configure separately owned Supabase project and development/staging/production settings.
 - [ ] P03-04 Create versioned SQL migrations, sample seeds and typed data access.
