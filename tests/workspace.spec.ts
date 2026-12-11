@@ -145,9 +145,12 @@ test("Courses opens on CLASS001 before the intro and keeps the demo reachable", 
   const sequence = page.getByRole("region", {
     name: "Batch 27 course sequence",
   });
-  await expect(sequence.getByRole("heading", { level: 2 })).toHaveText([
-    "Demo class Entity and Field Creation",
+  await expect(sequence.getByRole("option")).toHaveText([
+    "CLASS001 · Demo class Entity and Field Creation",
     "Course Intro, Mandatory to watch",
+    "Trial CRM Creation Process",
+    "How To Navigate to CRM System Open System",
+    "CLASS002 · Entity Creation; Fields Creation; Lookup Fields",
   ]);
   await expect(sequence.getByRole("link", { name: /1:15/ })).toHaveAttribute(
     "href",
@@ -161,6 +164,20 @@ test("Courses opens on CLASS001 before the intro and keeps the demo reachable", 
     sequence.getByText("ASK1000: SSC Marks List Management"),
   ).toBeVisible();
   await expect(sequence.locator('a[href*="google.com"]')).toHaveCount(0);
+  await sequence.getByRole("link", { name: /Next entry/ }).click();
+  await expect(
+    sequence.getByText("Course Intro: Thank You & Best Of Luck", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await sequence.getByRole("combobox").selectOption("trial-crm");
+  await expect(sequence.getByText("No recording listed.")).toBeVisible();
+  await sequence.getByRole("combobox").selectOption("class002");
+  await page.reload();
+  await expect(sequence.getByText("ASK1001: PowerBill.xlsx")).toBeVisible();
+  await expect(
+    sequence.getByText("Class002 (Class002_video1679672029.mp4)"),
+  ).toBeVisible();
   await sequence.getByRole("link", { name: /RetrieveRecord/ }).click();
   await expect(
     page.getByRole("heading", { name: "RetrieveRecord", exact: true }),

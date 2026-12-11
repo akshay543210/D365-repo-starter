@@ -1,8 +1,8 @@
 # Project status — 2026-12-11
 
-## Batch 27 · first course entry
+## Batch 27 · first five tracker entries
 
-Courses opens with CLASS001, followed by the mandatory course intro entry. Lesson order, timestamps, practice steps and resource names come from the learner’s supplied tracker notes. The recording is linked externally. The public build lists assignment and guide titles; personal preview links use existing Google permissions. The intro recording and subsequent tracker rows are pending. RetrieveRecord remains a separate demo.
+Courses follows the learner-supplied tracker through CLASS002. The three unnumbered entries between CLASS001 and CLASS002 retain their original order and titles. A course selector and previous/next links preserve the selected entry on reload. CLASS001 has timestamps and practice steps; the remaining rows display only supplied recording, assignment and resource metadata. Recording playback links are pending for the intro, navigation and CLASS002. The trial row lists no recording. Next input: rows immediately after CLASS002 and their explicit resource associations.
 
 ## Phase 1 · Frontend foundation
 

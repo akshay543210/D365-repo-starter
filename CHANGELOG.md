@@ -27,3 +27,5 @@
 
 ## 2026-12-11 — Batch 27 Day 1
 - Added CLASS001 and the following mandatory intro to Courses, preserving the separate RetrieveRecord demo. Covers the first course row for R18–R19, P05-01–04 and S04/S07.
+
+- Extended Courses through CLASS002 with an ordered selector, reloadable lesson links and row-specific resources (P05-01, P05-03, P05-04, P05-06). Missing recording URLs remain pending.
