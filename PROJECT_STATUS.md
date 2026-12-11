@@ -1,4 +1,8 @@
-# Project status — 2026-11-30
+# Project status — 2026-12-11
+
+## Batch 27 · first course entry
+
+Courses opens with CLASS001, followed by the mandatory course intro entry. Lesson order, timestamps, practice steps and resource names come from the learner’s supplied tracker notes. The recording is linked externally. The public build lists assignment and guide titles; personal preview links use existing Google permissions. The intro recording and subsequent tracker rows are pending. RetrieveRecord remains a separate demo.
 
 ## Phase 1 · Frontend foundation
 

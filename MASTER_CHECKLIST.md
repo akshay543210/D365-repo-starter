@@ -80,6 +80,8 @@ Gate: auth, persistence and isolation tests pass; no client secrets.
 Gate: reimport same source without duplicates; new revisions visible; unauthorized files not imported.
 
 ## 05 — Course learning workspace (P0)
+
+Partial evidence (2026-12-11): CLASS001 has a recording with timestamp links and its listed assignment/reference titles. Source order is preserved for the following introduction. Additional classes, intro playback and full assignment workflows remain pending.
 - [ ] P05-01 Display class recordings in original class order with title, topic, duration if known and source link.
 - [ ] P05-02 Provide recording playback or authorized external link; never bypass restricted video access.
 - [ ] P05-03 Display class notes and important links under their exact topics.

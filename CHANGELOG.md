@@ -24,3 +24,6 @@
 - Added responsive navigation, keyboard module search, mock progress cards, and a shared RetrieveRecord demo topic (P01-05, P05, P10, S07, S12).
 - Verified lint, typecheck, production build, two unit tests, and four Chromium tests. Saved desktop and mobile screenshots in `docs/phase-1-screenshots`.
 - Next: use authorized sources to implement the first connected RetrieveRecord lesson. Backend services and advanced modules remain pending.
+
+## 2026-12-11 — Batch 27 Day 1
+- Added CLASS001 and the following mandatory intro to Courses, preserving the separate RetrieveRecord demo. Covers the first course row for R18–R19, P05-01–04 and S04/S07.

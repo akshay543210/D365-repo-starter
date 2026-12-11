@@ -137,3 +137,32 @@ test("desktop keeps navigation usable without WebGL and recovers unknown routes"
   await page.getByRole("link", { name: "Open dashboard" }).click();
   await expect(page).toHaveURL(/dashboard$/);
 });
+
+test("Courses opens on CLASS001 before the intro and keeps the demo reachable", async ({
+  page,
+}) => {
+  await page.goto("/courses");
+  const sequence = page.getByRole("region", {
+    name: "Batch 27 course sequence",
+  });
+  await expect(sequence.getByRole("heading", { level: 2 })).toHaveText([
+    "Demo class Entity and Field Creation",
+    "Course Intro, Mandatory to watch",
+  ]);
+  await expect(sequence.getByRole("link", { name: /1:15/ })).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/watch?v=izSN-J7vtcg&t=75s",
+  );
+  await expect(sequence.getByRole("link", { name: /5:13/ })).toHaveAttribute(
+    "href",
+    "https://www.youtube.com/watch?v=izSN-J7vtcg&t=313s",
+  );
+  await expect(
+    sequence.getByText("ASK1000: SSC Marks List Management"),
+  ).toBeVisible();
+  await expect(sequence.locator('a[href*="google.com"]')).toHaveCount(0);
+  await sequence.getByRole("link", { name: /RetrieveRecord/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "RetrieveRecord", exact: true }),
+  ).toBeVisible();
+});

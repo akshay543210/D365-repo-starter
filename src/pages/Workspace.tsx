@@ -26,6 +26,7 @@ import {
   DemoLabel,
   ThemeButton,
 } from "../components/ui";
+import { Batch27DayOne } from "./Batch27DayOne";
 import type { ThemeControl } from "./Landing";
 
 function Navigation({ close }: { close?: () => void }) {
@@ -360,6 +361,7 @@ const moduleStates: Record<string, { title: string; detail: string }> = {
 function ModulePage({ module }: { module: (typeof modules)[number] }) {
   const { search } = useLocation();
   const hasTopic = new URLSearchParams(search).get("topic") === demoTopic.id;
+  const showDayOne = module.path === "/courses" && !hasTopic;
   const Icon = module.icon;
   const state = moduleStates[module.path];
   return (
@@ -372,9 +374,11 @@ function ModulePage({ module }: { module: (typeof modules)[number] }) {
           <h1>{module.name}</h1>
           <p>{module.description}</p>
         </div>
-        <DemoLabel />
+        {!showDayOne && <DemoLabel />}
       </div>
-      {module.path === "/courses" ? (
+      {showDayOne ? (
+        <Batch27DayOne />
+      ) : module.path === "/courses" ? (
         <Card className="topic-card">
           <p className="section-kicker">Demo lesson · {demoTopic.area}</p>
           <h2>{demoTopic.title}</h2>
@@ -415,10 +419,12 @@ function ModulePage({ module }: { module: (typeof modules)[number] }) {
           </div>
         </Card>
       )}
-      <p className="workspace-note">
-        <CheckCircle2 size={16} aria-hidden="true" /> Sample workspace. Progress
-        and content are illustrative.
-      </p>
+      {!showDayOne && (
+        <p className="workspace-note">
+          <CheckCircle2 size={16} aria-hidden="true" /> Sample workspace.
+          Progress and content are illustrative.
+        </p>
+      )}
     </>
   );
 }
