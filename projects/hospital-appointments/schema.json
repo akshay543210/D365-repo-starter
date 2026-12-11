@@ -1,0 +1,54 @@
+{
+  "solution": "HospitalAppointmentManagement",
+  "version": "1.0.0.0",
+  "publisher": "HospitalPortfolio",
+  "prefix": "ham",
+  "choiceValuePrefix": 73421,
+  "managed": false,
+  "auditing": true,
+  "commonColumns": {
+    "ham_name": {"label": "Name", "type": "primary text", "maxLength": 100, "required": true},
+    "ham_sourcecode": {"label": "Source Code", "type": "text", "maxLength": 40, "required": false},
+    "ham_number": {"label": "Record Number", "type": "autonumber", "seed": 1000}
+  },
+  "globalChoices": {
+    "ham_bookingstatus": {"Scheduled": 734210000, "Cancelled": 734210001, "Completed": 734210002}
+  },
+  "tables": [
+    {
+      "name": "ham_department", "label": "Department", "plural": "Departments", "entitySet": "ham_departments",
+      "ownership": "Organization", "numberFormat": "DEP-{SEQNUM:5}",
+      "key": {"name": "ham_department_source", "columns": ["ham_sourcecode"]},
+      "columns": {}
+    },
+    {
+      "name": "ham_doctor", "label": "Doctor", "plural": "Doctors", "entitySet": "ham_doctors",
+      "ownership": "User or team", "numberFormat": "DOC-{SEQNUM:5}",
+      "key": {"name": "ham_doctor_source", "columns": ["ham_sourcecode"]},
+      "columns": {
+        "ham_departmentid": {"label": "Department", "type": "lookup", "target": "ham_department", "relationship": "ham_department_doctors", "delete": "Restrict", "required": true},
+        "ham_practitionerid": {"label": "Practitioner User", "type": "lookup", "target": "systemuser", "relationship": "ham_user_doctors", "delete": "Restrict", "required": false}
+      }
+    },
+    {
+      "name": "ham_patient", "label": "Patient", "plural": "Patients", "entitySet": "ham_patients",
+      "ownership": "User or team", "numberFormat": "PAT-{SEQNUM:5}",
+      "key": {"name": "ham_patient_source", "columns": ["ham_sourcecode"]},
+      "columns": {
+        "ham_email": {"label": "Reminder Email", "type": "email", "maxLength": 100, "required": false}
+      }
+    },
+    {
+      "name": "ham_appointment", "label": "Hospital Appointment", "plural": "Hospital Appointments", "entitySet": "ham_appointments",
+      "ownership": "User or team", "numberFormat": "APT-{SEQNUM:5}",
+      "key": {"name": "ham_appointment_source", "columns": ["ham_sourcecode"]},
+      "columns": {
+        "ham_doctorid": {"label": "Doctor", "type": "lookup", "target": "ham_doctor", "relationship": "ham_doctor_appointments", "delete": "Restrict", "required": true},
+        "ham_patientid": {"label": "Patient", "type": "lookup", "target": "ham_patient", "relationship": "ham_patient_appointments", "delete": "Restrict", "required": true},
+        "ham_start": {"label": "Starts At", "type": "datetime", "behavior": "User Local", "required": true},
+        "ham_end": {"label": "Ends At", "type": "datetime", "behavior": "User Local", "required": true},
+        "ham_bookingstatus": {"label": "Booking Status", "type": "choice", "choice": "ham_bookingstatus", "default": "Scheduled", "required": true}
+      }
+    }
+  ]
+}

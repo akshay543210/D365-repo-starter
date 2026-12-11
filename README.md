@@ -14,6 +14,10 @@ Independent learning platform for Microsoft Dynamics 365 and Power Platform deve
 - [PROJECT_STATUS.md](PROJECT_STATUS.md): verified progress and next tasks
 - [CHANGELOG.md](CHANGELOG.md): decision and implementation history
 
+## Portfolio projects
+
+[Hospital Appointment Management](projects/hospital-appointments/README.md) is a Dataverse and model-driven Power Apps capstone. Start with its four-table schema, fictional seed data and developer-environment maker lab.
+
 ## Scope
 Personal learning first; optional multi-user educational SaaS later. Cinematic 3D homepage, clean dashboard, connected course materials, visual CRM simulations, JavaScript IDE, interview arena, source-grounded AI tutor, knowledge vault and career hub. One excellent RetrieveRecord lesson before scaling.
 

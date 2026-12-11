@@ -1,0 +1,48 @@
+# Build the development solution
+
+**Goal:** Create a patient and a doctor in a department, then reference both from a booking. No event handlers, workflow triggers, flows or plug-in steps are registered in M1. Dataverse itself generates record numbers, enforces active alternate-key indexes and records audited changes.
+
+## 1. Select an environment and publisher
+
+1. In the Power Platform admin center, open **Manage → Environments** and select a **Developer** or **Sandbox** environment with a Dataverse database. Record its display name and type in your private lab notes. If your tenant permits creating a developer environment, choose **New**, enter a name, select **Developer**, choose a region and enable Dataverse. Select your language and currency and finish creation. If you lack capacity or maker/customizer access, complete the local exercises while a development environment is prepared.
+2. Open [Power Apps](https://make.powerapps.com/). Use the environment selector at the top to select that same environment. Open **Solutions** and check existing solutions and publishers for this project. The repo contains no prior Dataverse names. If your sandbox already has this solution, inspect its publisher and schema before adding components. Reconcile differing names in the contract and fixtures before importing.
+3. For a fresh build select **Solutions → New solution → New publisher**. Set display name **Hospital Portfolio**, unique name **HospitalPortfolio**, customization prefix **ham**, and choice value prefix **73421**. Save. Select that publisher in the solution dialog, set display name **Hospital Appointment Management**, unique name **HospitalAppointmentManagement**, version **1.0.0.0**, and select **Create**. Maker-created solutions are unmanaged in development. Create all components from within this solution.
+
+## 2. Create the tables and columns
+
+1. Open the solution → **New → Table → Table (advanced properties)**. Use the dictionary for singular/plural labels, schema name and ownership. Select **Standard** as table type. Under **Primary column**, set display name **Name**, schema name **ham_name**, maximum length **100**, and Business required. Check ownership and primary column before saving. Repeat for Department, Doctor, Patient and Hospital Appointment. Create all four tables before their lookups.
+2. In each table select **Columns → New column**. Create **Source Code** using **Text → Single line of text**, maximum length 40, optional. Create **Record Number** using **Autonumber → Custom**. Enter the table's format from the dictionary and seed **1000**. Leave the platform GUID column alone.
+3. Open **Patient → Columns → New column**. Add **Reminder Email**, Text with Email format, length 100, optional. In Hospital Appointment create **Starts At** and **Ends At**, type **Date and time**, format **Date and time**, behavior **User local**, Business required. Use the exact schema names from the dictionary on every column.
+4. In the solution choose **New → Choice**. Create **Booking Status** (`ham_bookingstatus`). Add Scheduled, Cancelled, Completed in that order. Expand each option and verify the numeric values against the dictionary before saving. Then open **Hospital Appointment → Columns → New column**, select **Choice**, single select, sync to the global choice just created. Set default **Scheduled** and Business required.
+5. For each of the four lookup entries in the dictionary open the **child** table → **Relationships → New relationship → Many-to-one**. Select the target table. Fill in the lookup display name, lookup schema name, relationship schema name and requirement from the JSON contract. Expand advanced relationship behavior and choose **Referential, Restrict Delete**. In designers that split these screens, create the lookup first and edit its generated relationship under **Relationships**. Save once per lookup. For Practitioner User select the built-in User table.
+6. In each table open **Keys → New key**. Use the alternate key name from `schema.json` (for example `ham_patient_source`), select **Source Code** as its only column and save. In **Solutions**, select **Publish all customizations** in the dedicated dev environment. Refresh **Keys** until each key shows **Active**. Pending or Failed keys cannot support the seed upserts. For Failed, check the key creation system job and resolve duplicate nonblank source codes before retrying.
+7. In the admin center choose the dev environment → **Settings → Audit and logs → Audit settings → Start auditing** and save. In the maker portal open each table's **Properties → Advanced options → Audit changes to its data**. In Appointment, open the doctor, patient, start, end and booking status columns and enable auditing under advanced options. Disable auditing for Patient's Reminder Email. Save and publish. Audit visibility requires suitable audit privileges.
+
+## 3. Load the synthetic fixtures
+
+From the repo root run the commands in the capstone README. Inspect one generated request for each table. Each PATCH addresses a row by Source Code. On creation Dataverse supplies that key from the URL. Repeating the plan targets the same records. Lookup bindings use parent Source Codes; choice payloads use integers. Check entity set and navigation-property names against your dev environment's Web API metadata if its names differ. The JSON plan is a request list for inspection, not a solution ZIP or an executable import.
+
+**Maker path for a first import.** In the maker portal select **Tables → [table] → Import → Import data from Excel/CSV** (some environments show **Import from CSV**). Use the files under `seeds/` in order: department, doctor, patient, appointment. Map the logical CSV headers to the display names in the dictionary. Leave generated Record Number, GUID and owner unmapped. Map choice labels to the matching options. In lookup reference mapping choose **Source Code** on the related table, since values such as DOC-01 refer to that key. Choose UTC if the import asks for a time zone. Review errors after each table before importing its children. A plain create-only CSV wizard is for the first load into empty tables. Use an alternate-key upsert for repeats and updates.
+
+**If the wizard only supports lookup by primary name:** make a working copy of the child CSV; replace each lookup value with the corresponding unique parent Name from the parent CSV (DOC-01 becomes Demo Doctor Amber). Leave the child's own Source Code unchanged. Alternatively use **Tables → [table] → Edit data → New row**, enter each fixture's Name and Source Code, select each parent by its Name and set times in your user's zone. For example, 09:00 UTC is 14:30 in India. This manual path exercises the same relationships.
+
+## 4. Verify in the sandbox (pending)
+
+- [ ] Under solution **Objects → Tables**, verify all four tables, GUIDs, ownership, choice values and lookup targets against the dictionary. Open each table's **Keys** and confirm Active.
+- [ ] In **Edit data**, show Source Code, Name and Record Number. Count 2 departments, 2 doctors, 3 patients, 4 appointments in the fixture set. Every number has its table prefix. Do not depend on a particular sequence value.
+- [ ] Inspect APT-01. Its doctor is Demo Doctor Amber in Demo General Clinic, its patient is Demo Patient Cedar, and its interval is 09:00–09:30 UTC on June 3, 2030. APT-04 is Cancelled. Use fixed seed dates for repeatable tests; create a new future slot when demonstrating a time-relative view.
+- [ ] Attempt to create a second patient with Source Code PAT-01. The active alternate key must reject it. Use a disposable development patient to verify autonumber generation when Source Code is blank.
+- [ ] Change a seeded booking's end time by one minute, then restore it. In **Audit Summary View** for this environment, filter to that record and verify the old/new values and actor. Allow time for the log to appear.
+- [ ] Record the solution version, fake row counts and pass/fail results. Export the unmanaged solution from **Solutions → Hospital Appointment Management → Export** for a sandbox-to-sandbox round trip when available. Keep tenant IDs, auth profiles, connection strings and real records out of Git.
+
+For a second, read-only check, open the developer environment's organization URL from **Settings → Developer resources**. In a browser signed into that environment, append the following path. The JSON response for the synthetic booking should include numeric booking status 734210000 and its two lookup GUIDs. Compare those GUIDs with the records returned by GET on the doctor and patient alternate keys. This check also works when the maker grid displays times in your local zone.
+
+```text
+/api/data/v9.2/ham_appointments(ham_sourcecode='APT-01')?$select=ham_number,ham_start,ham_end,ham_bookingstatus,_ham_doctorid_value,_ham_patientid_value
+/api/data/v9.2/ham_doctors(ham_sourcecode='DOC-01')?$select=ham_doctorid,ham_name
+/api/data/v9.2/ham_patients(ham_sourcecode='PAT-01')?$select=ham_patientid,ham_name
+```
+
+Local appointment scenarios and the expected results for eventual server registration are in [the milestone checklist](milestones.md). Passing the local rule does not install it in Dataverse.
+
+Microsoft references: [Create a solution](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-solution), [define alternate keys](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/define-alternate-keys-reference-records), [use Upsert](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/use-upsert-insert-update-record), [manage Dataverse auditing](https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing).

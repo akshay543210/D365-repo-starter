@@ -11,6 +11,10 @@ Keep this file in the Git repository. Check an item only after implementation an
 - S04–S11 and S13: all ten route foundations are reachable. The RetrieveRecord demo has six places for linked resources and preserves topic ID across active practice links. P05-01–09 and P07–P12 feature gates remain open for integrated course material and working learning tools.
 - P03-01: locked React, TypeScript and Vite scaffold with format, lint, typecheck, Vitest, and Playwright commands. P13-02 has partial coverage through a separately loaded 3D scene.
 
+## Hospital Appointment Management · portfolio evidence
+
+Milestone 1 exercises P06-01, P06-02 and P06-14 (R37). The [capstone checklist](projects/hospital-appointments/milestones.md) records the local evidence and sandbox acceptance gates. The curriculum-wide checkpoints remain open.
+
 ## 00 — Discovery and project governance (P0)
 - [ ] P00-01 Confirm personal learning first, optional multi-user product later.
 - [ ] P00-02 Confirm product name, independent brand and Microsoft non-affiliation disclaimer.

@@ -24,3 +24,6 @@
 - Added responsive navigation, keyboard module search, mock progress cards, and a shared RetrieveRecord demo topic (P01-05, P05, P10, S07, S12).
 - Verified lint, typecheck, production build, two unit tests, and four Chromium tests. Saved desktop and mobile screenshots in `docs/phase-1-screenshots`.
 - Next: use authorized sources to implement the first connected RetrieveRecord lesson. Backend services and advanced modules remain pending.
+
+## 2026-12-11 — Hospital Appointment Management
+- Added an isolated Dataverse portfolio lab with the four-table data model, synthetic CSVs, upsert preview, tests and maker steps. Ten local checks passed. Sandbox verification remains pending.

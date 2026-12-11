@@ -1,4 +1,8 @@
-# Project status — 2026-11-30
+# Project status — 2026-12-11
+
+## Hospital Appointment Management
+
+Added the [Milestone 1 lab](projects/hospital-appointments/README.md) for P06-01, P06-02, P06-14 and R37. Local schema and seed validation covers 11 synthetic rows and the booking acceptance matrix. Next sandbox checks are table creation, alternate key activation, CSV import and audit history. The nine-milestone syllabus records later role tests, plug-in registration and flows.
 
 ## Phase 1 · Frontend foundation
 

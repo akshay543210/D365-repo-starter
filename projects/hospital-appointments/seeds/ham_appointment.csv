@@ -1,0 +1,5 @@
+ham_sourcecode,ham_name,ham_doctorid,ham_patientid,ham_start,ham_end,ham_bookingstatus
+APT-01,Demo morning slot,DOC-01,PAT-01,2030-06-03T09:00:00Z,2030-06-03T09:30:00Z,Scheduled
+APT-02,Demo adjacent slot,DOC-01,PAT-02,2030-06-03T09:30:00Z,2030-06-03T10:00:00Z,Scheduled
+APT-03,Demo parallel clinic,DOC-02,PAT-03,2030-06-03T09:00:00Z,2030-06-03T09:30:00Z,Scheduled
+APT-04,Demo cancelled slot,DOC-01,PAT-03,2030-06-03T10:00:00Z,2030-06-03T10:30:00Z,Cancelled
