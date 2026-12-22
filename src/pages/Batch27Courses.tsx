@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { batch27 } from "../batch27";
 import { demoTopic } from "../catalog";
 import { Card } from "../components/ui";
+import { Class002 } from "./Class002";
 
 const recording = "https://www.youtube.com/watch?v=izSN-J7vtcg";
 const personal = import.meta.env.MODE === "personal";
@@ -133,8 +134,10 @@ export function Batch27Courses() {
           </div>
         </div>
         <p className="mt-4">
-          Source: learner-supplied tracker. No interview questions are linked to
-          this row.
+          Source: learner-supplied tracker.{" "}
+          {entry.id === "class002"
+            ? "Original Part 1 study material follows."
+            : "No interview questions are linked to this row."}
         </p>
         <nav
           aria-label="Move between tracker entries"
@@ -152,6 +155,7 @@ export function Batch27Courses() {
           )}
         </nav>
       </Card>
+      {entry.id === "class002" && <Class002 />}
       <Link className="text-link" to={`/courses?topic=${demoTopic.id}`}>
         Explore the separate RetrieveRecord sample lesson
       </Link>

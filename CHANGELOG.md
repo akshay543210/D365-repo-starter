@@ -1,3 +1,9 @@
+## 2026-12-22 — CLASS002 Part 1
+
+- Added original billing-model notes and official references.
+- Added interactive column schema, form publishing, fictional record validation, knowledge check and interview practice.
+- Lookup portion and assignment workbook remain pending; no private recording or transcript committed.
+
 # Changelog
 ## 2026-11-28 — planning baseline
 - Handwritten vision translated into ten product modules, linked learning loop, proposed technology stack and phased build.

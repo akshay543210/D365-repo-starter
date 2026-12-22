@@ -1,4 +1,9 @@
-# Project status — 2026-12-11
+# Project status — 2026-12-22
+
+## CLASS002 · Part 1 integration
+
+First 19:37 reviewed; original teaching material and fictional practice rows for Customer Information and Power Bill are stored in docs/lessons/class002-part1.md. The course sequence now includes an interactive schema, form publish and record validation simulation, six quiz questions and five interview cards. Customer lookup and ASK1001 workbook verification remain pending. The lab is session-local, not Dataverse. Existing CLASS001 and course ordering are unchanged. Related requirements R18–R23, R30 and engineering checkpoints P05-03–05, P05-09, P08-02–03, P08-11 and P09-01–05 receive partial evidence only; their full gates remain open. Lint and TypeScript passed, five unit tests passed, and the production build succeeded. The full browser suite was attempted but the cloud Chromium executable was missing; no browser assertions ran. The shared lesson component also passed compile and unit tests in the separately hosted Site checkout.
+
 
 ## Batch 27 · first five tracker entries
 
